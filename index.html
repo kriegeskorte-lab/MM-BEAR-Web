@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MM-BEAR: attention-based routing for interpretable multimodal brain encoding.">
+  <title>MM-BEAR | Multimodal Brain Encoding</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> MM-BEAR</a>
+    <nav aria-label="Page navigation"><a href="#approach">Approach</a><a href="#results">Results</a><a
+        href="#citation">Citation</a><a class="nav-paper"
+        href="https://www.alphaxiv.org/abs/2611.attention-routing-multimodal-brain-encoding">Read the paper</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1>Attention-Based Routing for <em>Interpretable</em> Multimodal Brain Encoding</h1>
+        <p class="authors">Pinyuan Feng <span>·</span> Ethan Hwang <span>·</span> Richard Antonello <span>·</span>
+          Nikolaus Kriegeskorte <span>·</span> Hossein Adeli</p>
+        <p class="affiliation">Zuckerman Mind Brain Behavior Institute <br>Columbia University</p>
+        <div class="actions"><a class="button primary"
+            href="https://www.alphaxiv.org/abs/2611.attention-routing-multimodal-brain-encoding">Read the paper</a><a
+            class="button secondary" href="https://github.com/kriegeskorte-lab/multimodal_brain_encoder">Explore the
+            code</a></div>
+      </div>
+      <figure class="hero-art">
+        <div class="brain-field"><img id="brain-image" src="assets/brain-poster.png"
+            alt="A rotating glass-like brain with colored cortical regions" width="512" height="512"></div>
+      </figure>
+    </section>
+    <div class="ribbon">
+      <div class="wrap ribbon-inner"><span>ONE STIMULUS</span><strong>Multiple modalities.</strong><span
+          class="ribbon-line" aria-hidden="true"></span><strong>Many cortical perspectives.</strong></div>
+    </div>
+    <section class="section wrap intro" id="overview">
+      <div>
+        <p class="eyebrow">THE IDEA</p>
+        <h2>One experience,<br><em>many routes.</em></h2>
+      </div>
+      <div class="intro-text">
+        <p class="large">When we watch a film, sights, sounds, and words arrive together. Different brain regions may
+          draw on those signals in different ways.</p>
+        <p>MM-BEAR models this as a routing problem. Instead of combining modalities once for the entire brain, it
+          learns a separate query for each cortical parcel. Each query selects and aggregates information from visual,
+          auditory, and linguistic features to predict brain responses.</p><a class="text-link" href="#approach">Explore
+          the approach <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="section section-tint" id="approach">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE APPROACH</p>
+            <h2>From stimulus to<br><em>brain response.</em></h2>
+          </div>
+          <p>Parcel-level queries bring the multimodal inputs into focus for each region.</p>
+        </div>
+        <div class="pipeline" aria-label="Conceptual overview of the MM-BEAR pipeline">
+          <div class="pipe-item"><span class="pipe-icon">◫</span>
+            <h3>Multimodal input</h3>
+            <p>Visual, audio, and language backbones extract features from a naturalistic stimulus.</p>
+            <div class="tags"><span>Video</span><span>Audio</span><span>Language</span></div>
+          </div>
+          <div class="pipe-connector" aria-hidden="true">→</div>
+          <div class="pipe-item"><span class="pipe-icon">✳</span>
+            <h3>Attention routing</h3>
+            <p>Learned parcel queries select and aggregate features across modalities.</p>
+            <div class="tags"><span>Parcel queries</span><span>Cross-attention</span></div>
+          </div>
+          <div class="pipe-connector" aria-hidden="true">→</div>
+          <div class="pipe-item"><span class="pipe-icon">◉</span>
+            <h3>Brain prediction</h3>
+            <p>Linear readouts predict fMRI responses at parcel and vertex resolutions.</p>
+            <div class="tags"><span>fMRI</span><span>Readout</span></div>
+          </div>
+        </div>
+        <div class="media-placeholder">
+          <div class="placeholder-icon" aria-hidden="true">▧</div>
+          <div><strong>Architecture figure</strong>
+            <p>Placeholder for the paper’s method overview.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="results">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE FINDINGS</p>
+          <h2>Prediction, with<br><em>perspective.</em></h2>
+        </div>
+        <p>MM-BEAR is evaluated on naturalistic video-viewing data, including held-out stimuli from within and outside
+          the training distribution.</p>
+      </div>
+      <div class="results-grid">
+        <article class="result-card"><span class="card-kicker">PREDICT</span>
+          <h3>Generalizing across stimuli</h3>
+          <p>Parcel-specific representations support brain-response prediction on held-out episodes and movies.</p>
+          <div class="figure-placeholder"><span>RESULT FIGURE</span><small>Replace with prediction results</small></div>
+        </article>
+        <article class="result-card"><span class="card-kicker">INTERPRET</span>
+          <h3>Inspecting the routes</h3>
+          <p>Attention patterns offer a structured way to examine relative modality preferences across cortical parcels.
+          </p>
+          <div class="figure-placeholder"><span>ATTENTION FIGURE</span><small>Replace with cortical routing maps</small>
+          </div>
+        </article>
+      </div>
+      <p class="note">Attention describes the model’s routing; it does not by itself establish predictive importance or
+        a biological mechanism. See the paper for methods, comparisons, and limitations.</p>
+    </section>
+    <section class="section section-dark">
+      <div class="wrap story">
+        <div>
+          <p class="eyebrow">SEE IT IN CONTEXT</p>
+          <h2>What does the model<br><em>attend to?</em></h2>
+          <p>Attention can also be projected back into stimulus space, offering a way to explore the visual, audio, and
+            language features selected by the model.</p>
+        </div>
+        <div class="video-placeholder"><strong>Stimulus-space visualization</strong><span>Video placeholder</span></div>
+      </div>
+    </section>
+    <section class="section wrap abstract">
+      <div>
+        <p class="eyebrow">RESEARCH SUMMARY</p>
+        <h2>A closer <em>look.</em></h2>
+      </div>
+      <div>
+        <p>Understanding how the brain processes information across sensory modalities in naturalistic settings remains
+          a central challenge in cognitive computational neuroscience. MM-BEAR introduces a cross-attention mechanism in
+          which learnable parcel-level queries dynamically select and aggregate modality-specific representations from
+          visual, auditory, and linguistic inputs.</p>
+        <p>The resulting representations support flexible linear readouts for predicting fMRI responses, while learned
+          attention patterns provide a structured basis for analyzing multimodal routing across cortical parcels.</p><a
+          class="text-link" href="https://www.alphaxiv.org/abs/2611.attention-routing-multimodal-brain-encoding">Read
+          the full abstract and paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="section section-tint" id="citation">
+      <div class="wrap citation">
+        <div>
+          <p class="eyebrow">CITE THIS WORK</p>
+          <h2>Build on the <em>work.</em></h2>
+          <p>If you find MM-BEAR useful in your research, please cite the paper.</p>
+        </div>
+        <div class="citation-box">
+          <div class="citation-top"><span>BIBTEX</span><button id="copy" type="button">Copy citation</button></div>
+          <pre id="bibtex">@misc{feng2026attention,
+  title  = {Attention-Based Routing for Interpretable
+            Multimodal Brain Encoding},
+  author = {Feng, Pinyuan and Hwang, Ethan and Antonello, Richard
+            and Kriegeskorte, Nikolaus and Adeli, Hossein},
+  year   = {2026},
+  url    = {https://www.alphaxiv.org/abs/2611.attention-routing-multimodal-brain-encoding}
+}</pre>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> MM-BEAR</a>
+      <p>Multi-Modal Brain Encoding with Attention Routing</p>
+    </div>
+    <div><a href="https://www.alphaxiv.org/abs/2611.attention-routing-multimodal-brain-encoding">Paper</a><a
+        href="https://github.com/kriegeskorte-lab/multimodal_brain_encoder">Code</a><a
+        href="https://kriegeskorte-lab.github.io/NeuroAdapter-Web/">NeuroAdapter</a></div>
+  </footer>
+</body>
+
+</html>

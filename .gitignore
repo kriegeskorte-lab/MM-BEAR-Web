@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local rendering caches and temporary exports
+mybrain/.cache/
+assets/tmp-*
+assets/*-preview.png
