@@ -1,23 +1,84 @@
 (() => {
   'use strict';
 
-  /* 1. Cortical Rotation & Stimulus Clips (respects prefers-reduced-motion) */
+  /* 1. Cortical Rotation & Stimulus Clips (mobile-safe + respects prefers-reduced-motion) */
   const brainImages = Array.from(document.querySelectorAll('.brain-motion'));
+  const stimulusGrid = document.querySelector('.stimulus-grid');
   const stimulusVideos = Array.from(document.querySelectorAll('.stimulus-tile video'));
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let stimuliInView = true;
+
+  const tryPlayStimuli = () => {
+    if (reducedMotionQuery.matches || !stimuliInView || document.hidden) return;
+    stimulusVideos.forEach((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      if (video.readyState === 0) {
+        video.load();
+      }
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    });
+  };
+
+  const pauseStimuli = () => {
+    stimulusVideos.forEach((video) => video.pause());
+  };
+
+  stimulusVideos.forEach((video) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.addEventListener('canplay', () => {
+      if (!reducedMotionQuery.matches && stimuliInView && !document.hidden && video.paused) {
+        video.play().catch(() => {});
+      }
+    });
+  });
+
+  if ('IntersectionObserver' in window && stimulusGrid && stimulusVideos.length > 0) {
+    const stimObserver = new IntersectionObserver(
+      (entries) => {
+        stimuliInView = entries.some((entry) => entry.isIntersecting);
+        if (stimuliInView) {
+          tryPlayStimuli();
+        } else {
+          pauseStimuli();
+        }
+      },
+      { rootMargin: '240px 0px', threshold: 0.01 }
+    );
+    stimObserver.observe(stimulusGrid);
+  }
+
+  const unlockMobileVideos = () => {
+    tryPlayStimuli();
+  };
+  window.addEventListener('touchstart', unlockMobileVideos, { passive: true, once: true });
+  window.addEventListener('pointerdown', unlockMobileVideos, { passive: true, once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      pauseStimuli();
+    } else {
+      tryPlayStimuli();
+    }
+  });
 
   const syncMotion = () => {
     const brainSrc = reducedMotionQuery.matches ? 'assets/brain-poster.png' : 'assets/brain-rotation.webp';
     brainImages.forEach((img) => {
       img.src = brainSrc;
     });
-    stimulusVideos.forEach((video) => {
-      if (reducedMotionQuery.matches) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
-    });
+    if (reducedMotionQuery.matches) {
+      pauseStimuli();
+    } else {
+      tryPlayStimuli();
+    }
   };
 
   reducedMotionQuery.addEventListener('change', syncMotion);
