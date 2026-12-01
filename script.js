@@ -23,7 +23,174 @@
   reducedMotionQuery.addEventListener('change', syncMotion);
   syncMotion();
 
-  /* 2. BibTeX Copy with Clear Inline Feedback */
+  /* 2. Attention Maps on Stimulus Space Gallery */
+  const ATTN_CLIPS = [
+    { id: 73, frames: [0, 5, 10, 15] },
+    { id: 121, frames: [0, 5, 10, 15] },
+    { id: 172, frames: [0, 5, 10, 15] },
+    { id: 251, frames: [0, 5, 10, 15] },
+    { id: 347, frames: [0, 5, 10, 15] },
+    { id: 368, frames: [0, 5, 10, 15] },
+    { id: 421, frames: [0, 5, 10, 15] },
+    { id: 480, frames: [0, 5, 10, 15] },
+    { id: 602, frames: [0, 5, 10, 15] },
+    { id: 708, frames: [0, 5, 10, 15] },
+  ];
+
+  const framesGrid = document.querySelector('#attn-frames-grid');
+  const thumbGrid = document.querySelector('#attn-thumb-grid');
+  const clipCounter = document.querySelector('#attn-clip-counter');
+  const prevBtn = document.querySelector('#attn-prev');
+  const nextBtn = document.querySelector('#attn-next');
+  const autoplayBtn = document.querySelector('#attn-autoplay');
+  const viewerPanel = document.querySelector('#attn-viewer-panel');
+
+  const AUTOPLAY_MS = 2000;
+  let activeClipIndex = 0;
+  let userPausedAutoplay = reducedMotionQuery.matches;
+  let isPointerInsideGallery = false;
+  let autoplayTimer = null;
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const frameSrc = (clipId, frameId) => `assets/attn_map/video_${clipId}_${frameId}.png`;
+
+  const renderActiveClip = (index) => {
+    if (!framesGrid || !thumbGrid) return;
+    activeClipIndex = (index + ATTN_CLIPS.length) % ATTN_CLIPS.length;
+    const clip = ATTN_CLIPS[activeClipIndex];
+
+    if (clipCounter) clipCounter.textContent = `Clip ${pad2(activeClipIndex + 1)} of ${ATTN_CLIPS.length}`;
+
+    framesGrid.classList.toggle('is-five', clip.frames.length === 5);
+    framesGrid.innerHTML = clip.frames
+      .map(
+        (f) => `
+        <figure class="attn-frame">
+          <img src="${frameSrc(clip.id, f)}" alt="Attention map overlay on video ${clip.id}, frame ${f}" width="384" height="160">
+          <figcaption class="attn-frame-tag">Frame ${f}</figcaption>
+        </figure>`
+      )
+      .join('');
+
+    Array.from(thumbGrid.children).forEach((btn, idx) => {
+      const selected = idx === activeClipIndex;
+      btn.setAttribute('aria-selected', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+      if (selected && thumbGrid.scrollWidth > thumbGrid.clientWidth) {
+        const targetLeft = btn.offsetLeft - (thumbGrid.clientWidth - btn.offsetWidth) / 2;
+        thumbGrid.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+      }
+    });
+  };
+
+  const stopAutoplay = () => {
+    if (autoplayTimer !== null) {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  };
+
+  const syncAutoplayButton = () => {
+    if (!autoplayBtn) return;
+    autoplayBtn.setAttribute('aria-pressed', String(userPausedAutoplay));
+    autoplayBtn.setAttribute(
+      'aria-label',
+      userPausedAutoplay ? 'Resume automatic clip switching' : 'Pause automatic clip switching'
+    );
+  };
+
+  const syncAutoplay = () => {
+    stopAutoplay();
+    syncAutoplayButton();
+    const shouldRun = thumbGrid && !userPausedAutoplay && !isPointerInsideGallery && !document.hidden;
+    if (shouldRun) {
+      autoplayTimer = window.setInterval(() => {
+        renderActiveClip(activeClipIndex + 1);
+      }, AUTOPLAY_MS);
+    }
+  };
+
+  if (thumbGrid) {
+    thumbGrid.innerHTML = ATTN_CLIPS.map(
+      (clip, idx) => `
+      <button class="attn-thumb" type="button" role="option" aria-selected="${idx === 0}" tabindex="${idx === 0 ? 0 : -1}"
+        aria-label="Clip ${idx + 1}, Video ${clip.id}" data-clip-index="${idx}">
+        <img src="${frameSrc(clip.id, clip.frames[0])}" alt="" width="384" height="160" loading="lazy">
+        <span class="attn-thumb-num">${pad2(idx + 1)}</span>
+      </button>`
+    ).join('');
+
+    thumbGrid.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-clip-index]');
+      if (!btn) return;
+      renderActiveClip(Number(btn.dataset.clipIndex));
+      syncAutoplay();
+    });
+
+    thumbGrid.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        renderActiveClip(activeClipIndex + 1);
+        thumbGrid.children[activeClipIndex]?.focus();
+        syncAutoplay();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        renderActiveClip(activeClipIndex - 1);
+        thumbGrid.children[activeClipIndex]?.focus();
+        syncAutoplay();
+      }
+    });
+
+    renderActiveClip(0);
+    syncAutoplay();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      renderActiveClip(activeClipIndex - 1);
+      syncAutoplay();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      renderActiveClip(activeClipIndex + 1);
+      syncAutoplay();
+    });
+  }
+  if (autoplayBtn) {
+    autoplayBtn.addEventListener('click', () => {
+      userPausedAutoplay = !userPausedAutoplay;
+      syncAutoplay();
+    });
+  }
+  if (viewerPanel) {
+    viewerPanel.addEventListener('mouseenter', () => {
+      isPointerInsideGallery = true;
+      stopAutoplay();
+    });
+    viewerPanel.addEventListener('mouseleave', () => {
+      isPointerInsideGallery = false;
+      syncAutoplay();
+    });
+    viewerPanel.addEventListener('focusin', () => {
+      isPointerInsideGallery = true;
+      stopAutoplay();
+    });
+    viewerPanel.addEventListener('focusout', (event) => {
+      if (!viewerPanel.contains(event.relatedTarget)) {
+        isPointerInsideGallery = false;
+        syncAutoplay();
+      }
+    });
+  }
+
+  document.addEventListener('visibilitychange', syncAutoplay);
+  reducedMotionQuery.addEventListener('change', (event) => {
+    userPausedAutoplay = event.matches;
+    syncAutoplay();
+  });
+
+  /* 3. BibTeX Copy with Clear Inline Feedback */
   const copyBtn = document.querySelector('#copy-bibtex');
   const copyLabel = document.querySelector('#copy-label');
   const copyStatus = document.querySelector('#copy-status');

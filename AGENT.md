@@ -23,13 +23,18 @@ MM-BEAR-Web/
 ├── style.css           # Apple HIG token system, light/dark modes, responsive layout, a11y overrides
 ├── script.js           # Reduced-motion brain swap, BibTeX copy, and active nav tracking
 ├── assets/
-│   ├── brain-poster.png        # Static fallback for prefers-reduced-motion
+│   ├── logo/
+│   │   ├── BEAR_logo.png         # Tightly cropped 512x512 RGBA circular paw-brain emblem (navbar + high-res icon)
+│   │   ├── favicon.png           # 64x64 browser favicon
+│   │   └── apple-touch-icon.png  # 180x180 opaque-white iOS Home Screen icon
+│   ├── brain-poster.png          # Static fallback for prefers-reduced-motion
 │   ├── brain-rotation.webp     # Hero 3D rotating Schaefer-1000 inferno cortex
 │   ├── brain-rotation.gif      # GIF fallback/export
 │   ├── model_architecture.pdf    # Source vector architecture figure
 │   ├── model_architecture.png    # High-res (150 DPI) PNG rendered from model_architecture.pdf
 │   ├── routing_preferences.pdf   # Source vector routing preferences figure (Panels a & b)
 │   ├── routing_preferences.png   # High-res (110 DPI) PNG rendered from routing_preferences.pdf
+│   ├── attn_map/                 # Stimulus-space attention overlay frames (video_{id}_{frame_id}.png)
 │   └── stimuli/
 │       └── clip_01.mp4..08.mp4 # 8 individual 300x300 clips split from the 2x4 friends_mashup.mp4 grid
 └── mybrain/            # Python scripts (nilearn/matplotlib/nibabel) to render 3D brain visuals
