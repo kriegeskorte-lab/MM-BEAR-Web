@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:01.250 --> 00:00:05.599
+In everyday life, vision, sound, and language unfold together,
+
+00:00:05.599 --> 00:00:09.386
+while cortical regions specialize in distinct streams.
+
+00:00:09.486 --> 00:00:13.380
+Standard encoders fuse them into one static representation,
+
+00:00:13.380 --> 00:00:16.086
+obscuring how each region selects inputs.
+
+00:00:16.186 --> 00:00:19.173
+MM-BEAR reframes encoding as attention routing.
+
+00:00:19.173 --> 00:00:21.652
+Each parcel learns a query over tokens,
+
+00:00:21.652 --> 00:00:25.465
+so visual parcels route video, auditory parcels route sound,
+
+00:00:25.465 --> 00:00:28.834
+and language parcels route words to a linear readout.
+
+00:00:28.954 --> 00:00:33.922
+Trained purely on movie fMRI, routing maps video to occipital cortex,
+
+00:00:33.922 --> 00:00:38.602
+audio to superior temporal cortex, and text to language networks.
+
+00:00:38.702 --> 00:00:43.810
+Parcel-wise routing maps are reproducible across readout resolutions and subjects,
+
+00:00:43.810 --> 00:00:47.174
+and positively correlated across pretrained backbones.
+
+00:00:47.274 --> 00:00:53.898
+Projecting attention onto movies tracks focus frame by frame across faces, speakers, and motion.
+
+00:00:54.048 --> 00:00:59.160
+MM-BEAR: attention-based routing for interpretable multimodal brain encoding.

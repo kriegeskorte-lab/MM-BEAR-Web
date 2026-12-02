@@ -10,3 +10,8 @@ __pycache__/
 mybrain/.cache/
 assets/tmp-*
 assets/*-preview.png
+
+# Manim video workspace build artifacts
+manim_video/media/
+manim_video/audio/*.wav
+manim_video/audio/*.mp3

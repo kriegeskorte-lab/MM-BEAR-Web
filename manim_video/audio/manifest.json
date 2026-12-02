@@ -1,0 +1,706 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "total_duration": 59.96,
+  "master_wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/mm-bear-narration.wav",
+  "master_mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/assets/mm-bear-narration.mp3",
+  "segments": [
+    {
+      "id": "01_hook",
+      "title": "Act 1: How the Cortex Parses a Multimodal World",
+      "text": "In everyday life, vision, sound, and language unfold together, while cortical regions specialize in distinct streams.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/01_hook.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/01_hook.mp3",
+      "start": 1.25,
+      "speech_end": 9.386,
+      "end": 9.486,
+      "duration": 8.136,
+      "slot_duration": 8.236,
+      "words": [
+        {
+          "word": "In",
+          "offset": 0.065,
+          "duration": 0.12
+        },
+        {
+          "word": "everyday",
+          "offset": 0.196,
+          "duration": 0.424
+        },
+        {
+          "word": "life",
+          "offset": 0.62,
+          "duration": 0.522
+        },
+        {
+          "word": "vision",
+          "offset": 1.348,
+          "duration": 0.522
+        },
+        {
+          "word": "sound",
+          "offset": 2.065,
+          "duration": 0.533
+        },
+        {
+          "word": "and",
+          "offset": 2.815,
+          "duration": 0.163
+        },
+        {
+          "word": "language",
+          "offset": 2.978,
+          "duration": 0.435
+        },
+        {
+          "word": "unfold",
+          "offset": 3.511,
+          "duration": 0.489
+        },
+        {
+          "word": "together",
+          "offset": 4.0,
+          "duration": 0.413
+        },
+        {
+          "word": "while",
+          "offset": 4.826,
+          "duration": 0.163
+        },
+        {
+          "word": "cortical",
+          "offset": 5.0,
+          "duration": 0.424
+        },
+        {
+          "word": "regions",
+          "offset": 5.435,
+          "duration": 0.391
+        },
+        {
+          "word": "specialize",
+          "offset": 5.902,
+          "duration": 0.739
+        },
+        {
+          "word": "in",
+          "offset": 6.652,
+          "duration": 0.109
+        },
+        {
+          "word": "distinct",
+          "offset": 6.761,
+          "duration": 0.446
+        },
+        {
+          "word": "streams",
+          "offset": 7.217,
+          "duration": 0.598
+        }
+      ]
+    },
+    {
+      "id": "02_bottleneck",
+      "title": "Act 2: Why Static Multimodal Fusion Falls Short",
+      "text": "Standard encoders fuse them into one static representation, obscuring how each region selects inputs.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/02_bottleneck.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/02_bottleneck.mp3",
+      "start": 9.486,
+      "speech_end": 16.086,
+      "end": 16.186,
+      "duration": 6.6,
+      "slot_duration": 6.7,
+      "words": [
+        {
+          "word": "Standard",
+          "offset": 0.087,
+          "duration": 0.37
+        },
+        {
+          "word": "encoders",
+          "offset": 0.457,
+          "duration": 0.533
+        },
+        {
+          "word": "fuse",
+          "offset": 1.0,
+          "duration": 0.402
+        },
+        {
+          "word": "them",
+          "offset": 1.402,
+          "duration": 0.261
+        },
+        {
+          "word": "into",
+          "offset": 1.783,
+          "duration": 0.228
+        },
+        {
+          "word": "one",
+          "offset": 2.011,
+          "duration": 0.38
+        },
+        {
+          "word": "static",
+          "offset": 2.391,
+          "duration": 0.424
+        },
+        {
+          "word": "representation",
+          "offset": 2.815,
+          "duration": 0.685
+        },
+        {
+          "word": "obscuring",
+          "offset": 3.891,
+          "duration": 0.457
+        },
+        {
+          "word": "how",
+          "offset": 4.348,
+          "duration": 0.239
+        },
+        {
+          "word": "each",
+          "offset": 4.707,
+          "duration": 0.207
+        },
+        {
+          "word": "region",
+          "offset": 4.924,
+          "duration": 0.391
+        },
+        {
+          "word": "selects",
+          "offset": 5.326,
+          "duration": 0.402
+        },
+        {
+          "word": "inputs",
+          "offset": 5.728,
+          "duration": 0.543
+        }
+      ]
+    },
+    {
+      "id": "03_routing_math",
+      "title": "Act 3: Attention Routing from First Principles",
+      "text": "MM-BEAR reframes encoding as attention routing. Each parcel learns a query over tokens, so visual parcels route video, auditory parcels route sound, and language parcels route words to a linear readout.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/03_routing_math.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/03_routing_math.mp3",
+      "start": 16.186,
+      "speech_end": 28.834,
+      "end": 28.954,
+      "duration": 12.648,
+      "slot_duration": 12.768,
+      "words": [
+        {
+          "word": "MM-BEAR",
+          "offset": 0.065,
+          "duration": 0.543
+        },
+        {
+          "word": "reframes",
+          "offset": 0.62,
+          "duration": 0.685
+        },
+        {
+          "word": "encoding",
+          "offset": 1.402,
+          "duration": 0.663
+        },
+        {
+          "word": "as",
+          "offset": 2.217,
+          "duration": 0.13
+        },
+        {
+          "word": "attention",
+          "offset": 2.348,
+          "duration": 0.424
+        },
+        {
+          "word": "routing",
+          "offset": 2.772,
+          "duration": 0.348
+        },
+        {
+          "word": "Each",
+          "offset": 3.467,
+          "duration": 0.152
+        },
+        {
+          "word": "parcel",
+          "offset": 3.62,
+          "duration": 0.424
+        },
+        {
+          "word": "learns",
+          "offset": 4.043,
+          "duration": 0.25
+        },
+        {
+          "word": "a",
+          "offset": 4.293,
+          "duration": 0.054
+        },
+        {
+          "word": "query",
+          "offset": 4.348,
+          "duration": 0.467
+        },
+        {
+          "word": "over",
+          "offset": 4.826,
+          "duration": 0.207
+        },
+        {
+          "word": "tokens",
+          "offset": 5.033,
+          "duration": 0.533
+        },
+        {
+          "word": "so",
+          "offset": 5.913,
+          "duration": 0.13
+        },
+        {
+          "word": "visual",
+          "offset": 6.043,
+          "duration": 0.348
+        },
+        {
+          "word": "parcels",
+          "offset": 6.402,
+          "duration": 0.402
+        },
+        {
+          "word": "route",
+          "offset": 6.804,
+          "duration": 0.25
+        },
+        {
+          "word": "video",
+          "offset": 7.054,
+          "duration": 0.533
+        },
+        {
+          "word": "auditory",
+          "offset": 7.848,
+          "duration": 0.435
+        },
+        {
+          "word": "parcels",
+          "offset": 8.283,
+          "duration": 0.37
+        },
+        {
+          "word": "route",
+          "offset": 8.663,
+          "duration": 0.217
+        },
+        {
+          "word": "sound",
+          "offset": 8.88,
+          "duration": 0.402
+        },
+        {
+          "word": "and",
+          "offset": 9.652,
+          "duration": 0.12
+        },
+        {
+          "word": "language",
+          "offset": 9.783,
+          "duration": 0.337
+        },
+        {
+          "word": "parcels",
+          "offset": 10.12,
+          "duration": 0.359
+        },
+        {
+          "word": "route",
+          "offset": 10.478,
+          "duration": 0.283
+        },
+        {
+          "word": "words",
+          "offset": 10.761,
+          "duration": 0.359
+        },
+        {
+          "word": "to",
+          "offset": 11.261,
+          "duration": 0.12
+        },
+        {
+          "word": "a",
+          "offset": 11.38,
+          "duration": 0.076
+        },
+        {
+          "word": "linear",
+          "offset": 11.457,
+          "duration": 0.413
+        },
+        {
+          "word": "readout",
+          "offset": 11.87,
+          "duration": 0.457
+        }
+      ]
+    },
+    {
+      "id": "04_cortical_maps",
+      "title": "Act 4: Emergent Cortical Organization",
+      "text": "Trained purely on movie fMRI, routing maps video to occipital cortex, audio to superior temporal cortex, and text to language networks.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/04_cortical_maps.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/04_cortical_maps.mp3",
+      "start": 28.954,
+      "speech_end": 38.602,
+      "end": 38.702,
+      "duration": 9.648,
+      "slot_duration": 9.748,
+      "words": [
+        {
+          "word": "Trained",
+          "offset": 0.087,
+          "duration": 0.37
+        },
+        {
+          "word": "purely",
+          "offset": 0.467,
+          "duration": 0.554
+        },
+        {
+          "word": "on",
+          "offset": 1.022,
+          "duration": 0.174
+        },
+        {
+          "word": "movie",
+          "offset": 1.207,
+          "duration": 0.467
+        },
+        {
+          "word": "fMRI",
+          "offset": 1.772,
+          "duration": 0.685
+        },
+        {
+          "word": "routing",
+          "offset": 2.946,
+          "duration": 0.315
+        },
+        {
+          "word": "maps",
+          "offset": 3.261,
+          "duration": 0.239
+        },
+        {
+          "word": "video",
+          "offset": 3.5,
+          "duration": 0.457
+        },
+        {
+          "word": "to",
+          "offset": 4.054,
+          "duration": 0.13
+        },
+        {
+          "word": "occipital",
+          "offset": 4.196,
+          "duration": 0.543
+        },
+        {
+          "word": "cortex",
+          "offset": 4.739,
+          "duration": 0.663
+        },
+        {
+          "word": "audio",
+          "offset": 5.783,
+          "duration": 0.478
+        },
+        {
+          "word": "to",
+          "offset": 6.272,
+          "duration": 0.098
+        },
+        {
+          "word": "superior",
+          "offset": 6.37,
+          "duration": 0.489
+        },
+        {
+          "word": "temporal",
+          "offset": 6.859,
+          "duration": 0.304
+        },
+        {
+          "word": "cortex",
+          "offset": 7.163,
+          "duration": 0.652
+        },
+        {
+          "word": "and",
+          "offset": 8.011,
+          "duration": 0.109
+        },
+        {
+          "word": "text",
+          "offset": 8.12,
+          "duration": 0.304
+        },
+        {
+          "word": "to",
+          "offset": 8.424,
+          "duration": 0.054
+        },
+        {
+          "word": "language",
+          "offset": 8.478,
+          "duration": 0.304
+        },
+        {
+          "word": "networks",
+          "offset": 8.783,
+          "duration": 0.533
+        }
+      ]
+    },
+    {
+      "id": "05_consistency",
+      "title": "Act 5: Consistent Routing Across Conditions",
+      "text": "Parcel-wise routing maps are reproducible across readout resolutions and subjects, and positively correlated across pretrained backbones.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/05_consistency.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/05_consistency.mp3",
+      "start": 38.702,
+      "speech_end": 47.174,
+      "end": 47.274,
+      "duration": 8.472,
+      "slot_duration": 8.572,
+      "words": [
+        {
+          "word": "Parcel-wise",
+          "offset": 0.098,
+          "duration": 0.511
+        },
+        {
+          "word": "routing",
+          "offset": 0.609,
+          "duration": 0.283
+        },
+        {
+          "word": "maps",
+          "offset": 0.891,
+          "duration": 0.391
+        },
+        {
+          "word": "are",
+          "offset": 1.38,
+          "duration": 0.196
+        },
+        {
+          "word": "reproducible",
+          "offset": 1.587,
+          "duration": 0.717
+        },
+        {
+          "word": "across",
+          "offset": 2.359,
+          "duration": 0.359
+        },
+        {
+          "word": "readout",
+          "offset": 2.728,
+          "duration": 0.413
+        },
+        {
+          "word": "resolutions",
+          "offset": 3.141,
+          "duration": 0.707
+        },
+        {
+          "word": "and",
+          "offset": 3.957,
+          "duration": 0.152
+        },
+        {
+          "word": "subjects",
+          "offset": 4.109,
+          "duration": 0.685
+        },
+        {
+          "word": "and",
+          "offset": 5.13,
+          "duration": 0.098
+        },
+        {
+          "word": "positively",
+          "offset": 5.228,
+          "duration": 0.565
+        },
+        {
+          "word": "correlated",
+          "offset": 5.793,
+          "duration": 0.5
+        },
+        {
+          "word": "across",
+          "offset": 6.293,
+          "duration": 0.5
+        },
+        {
+          "word": "pretrained",
+          "offset": 6.891,
+          "duration": 0.554
+        },
+        {
+          "word": "backbones",
+          "offset": 7.446,
+          "duration": 0.717
+        }
+      ]
+    },
+    {
+      "id": "06_stimulus",
+      "title": "Act 6: Dynamic Movie Attention Projection",
+      "text": "Projecting attention onto movies tracks focus frame by frame across faces, speakers, and motion.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/06_stimulus.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/06_stimulus.mp3",
+      "start": 47.274,
+      "speech_end": 53.898,
+      "end": 54.048,
+      "duration": 6.624,
+      "slot_duration": 6.774,
+      "words": [
+        {
+          "word": "Projecting",
+          "offset": 0.087,
+          "duration": 0.37
+        },
+        {
+          "word": "attention",
+          "offset": 0.457,
+          "duration": 0.522
+        },
+        {
+          "word": "onto",
+          "offset": 1.054,
+          "duration": 0.228
+        },
+        {
+          "word": "movies",
+          "offset": 1.283,
+          "duration": 0.587
+        },
+        {
+          "word": "tracks",
+          "offset": 1.88,
+          "duration": 0.489
+        },
+        {
+          "word": "focus",
+          "offset": 2.446,
+          "duration": 0.304
+        },
+        {
+          "word": "frame",
+          "offset": 2.761,
+          "duration": 0.326
+        },
+        {
+          "word": "by",
+          "offset": 3.098,
+          "duration": 0.163
+        },
+        {
+          "word": "frame",
+          "offset": 3.261,
+          "duration": 0.457
+        },
+        {
+          "word": "across",
+          "offset": 3.848,
+          "duration": 0.402
+        },
+        {
+          "word": "faces",
+          "offset": 4.261,
+          "duration": 0.511
+        },
+        {
+          "word": "speakers",
+          "offset": 4.924,
+          "duration": 0.685
+        },
+        {
+          "word": "and",
+          "offset": 5.739,
+          "duration": 0.109
+        },
+        {
+          "word": "motion",
+          "offset": 5.859,
+          "duration": 0.435
+        }
+      ]
+    },
+    {
+      "id": "07_outro",
+      "title": "Act 7: Closing Card",
+      "text": "MM-BEAR: attention-based routing for interpretable multimodal brain encoding.",
+      "wav": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/07_outro.wav",
+      "mp3": "/Users/tonyfeng/GitHub/MM-BEAR-Web/manim_video/audio/07_outro.mp3",
+      "start": 54.048,
+      "speech_end": 59.16,
+      "end": 59.96,
+      "duration": 5.112,
+      "slot_duration": 5.912,
+      "words": [
+        {
+          "word": "MM-BEAR",
+          "offset": 0.076,
+          "duration": 0.598
+        },
+        {
+          "word": "attention-based",
+          "offset": 1.163,
+          "duration": 0.707
+        },
+        {
+          "word": "routing",
+          "offset": 1.87,
+          "duration": 0.337
+        },
+        {
+          "word": "for",
+          "offset": 2.207,
+          "duration": 0.13
+        },
+        {
+          "word": "interpretable",
+          "offset": 2.337,
+          "duration": 0.63
+        },
+        {
+          "word": "multimodal",
+          "offset": 3.087,
+          "duration": 0.696
+        },
+        {
+          "word": "brain",
+          "offset": 3.793,
+          "duration": 0.359
+        },
+        {
+          "word": "encoding",
+          "offset": 4.261,
+          "duration": 0.511
+        }
+      ]
+    }
+  ]
+}
