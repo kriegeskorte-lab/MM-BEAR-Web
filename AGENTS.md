@@ -42,12 +42,12 @@ MM-BEAR-Web/
 │   │   └── clip_01.mp4..08.mp4   # 8 individual 300x300 stimulus clips + clip_01..08.jpg posters (mobile Safari safe)
 │   ├── mm-bear-3b1b-web.mp4      # 60s narrated Full HD (1920x1080, 30 fps, Apple AAC 192 kbps) Manim explainer
 │   ├── mm-bear-3b1b-linkedin.mp4 # 60s narrated compact (1280x720, 30 fps, Apple AAC 128 kbps + mov_text captions) for LinkedIn & X
-│   ├── mm-bear-narration.mp3     # Master neural narration audio track (en-US-AndrewMultilingualNeural, -14 LUFS)
+│   ├── mm-bear-narration.mp3     # Master neural narration audio track (local Kokoro-82M am_puck, -14 LUFS)
 │   ├── mm-bear-transcript.txt    # Timestamped readable transcript
 │   ├── mm-bear-subtitles.srt     # SubRip subtitles (for LinkedIn / X / YouTube upload)
 │   └── mm-bear-subtitles.vtt     # WebVTT subtitles (for HTML5 <track>)
-├── manim_video/                  # Self-contained 3Blue1Brown-style Manim + edge-tts pipeline (conda env: tony)
-│   ├── narration.py              # 7-segment TTS synthesis, -14 LUFS loudness norm, word boundaries, SRT/VTT/transcript export
+├── manim_video/                  # Self-contained 3Blue1Brown-style Manim + local Kokoro-82M TTS pipeline (conda env: tony)
+│   ├── narration.py              # 7-segment local Kokoro-82M synthesis (am_puck), -14 LUFS loudness norm, SRT/VTT/transcript export
 │   ├── render_math.py            # Tightly alpha-cropped STIX mathtext PNGs (no system LaTeX needed) + Viridis colorbar
 │   ├── mm_bear_manim.py          # 60s 7-act Manim scene (MMBearExplainer)
 │   ├── panels/                   # Cropped Panel (a) and Panel (b) PNGs from routing_preferences.png
@@ -116,7 +116,7 @@ conda activate tony
 # 1. Regenerate math PNGs and Viridis colorbar
 python manim_video/render_math.py
 
-# 2. Synthesize en-US-AndrewMultilingualNeural (+15%, -14 LUFS) narration + SRT/VTT/transcript
+# 2. Synthesize local Kokoro-82M (am_puck, -14 LUFS) narration + SRT/VTT/transcript (override voice via KOKORO_VOICE=am_michael|af_heart|af_bella)
 python manim_video/narration.py
 
 # 3. Render 1080p30 Manim video (use -ql --fps 15 for fast previews)

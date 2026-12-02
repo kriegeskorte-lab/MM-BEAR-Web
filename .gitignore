@@ -13,5 +13,7 @@ assets/*-preview.png
 
 # Manim video workspace build artifacts
 manim_video/media/
+manim_video/kokoro_models/
+manim_video/audio/cache/
 manim_video/audio/*.wav
 manim_video/audio/*.mp3

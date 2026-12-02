@@ -1365,13 +1365,13 @@ class MMBearExplainer(Scene):
         logo = crisp_img(ASSETS / "logo" / "BEAR_logo.png", width=1.45)
 
         if show_acronym:
-            logo.move_to(UP * 1.92)
-            name = make_label("MM-BEAR", size=52, color=INK_PRIMARY, weight="BOLD").next_to(logo, DOWN, buff=0.26)
+            logo.move_to(UP * 1.98)
+            name = make_label("MM-BEAR", size=38, color=INK_PRIMARY, weight="BOLD").next_to(logo, DOWN, buff=0.30)
             subtitle = make_label(
                 "Attention-Based Routing for Interpretable Multimodal Brain Encoding",
-                size=22,
+                size=21,
                 color=INK_SECONDARY,
-            ).next_to(name, DOWN, buff=0.20)
+            ).next_to(name, DOWN, buff=0.18)
             heading_anchor = subtitle
             top_items = (logo, name, subtitle)
         else:

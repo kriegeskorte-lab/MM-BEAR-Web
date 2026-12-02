@@ -1,23 +1,23 @@
 MM-BEAR: Attention-Based Routing for Interpretable Multimodal Brain Encoding
-Narration Transcript (60.0s, voice: en-US-AndrewMultilingualNeural)
+Narration Transcript (60.3s, voice: en-US-AndrewMultilingualNeural (continuous-arcs, rate=+13%))
 
-[00:01.25 - 00:09.39] Act 1: How the Cortex Parses a Multimodal World
+[00:01.33 - 00:09.14] Act 1: How the Cortex Parses a Multimodal World
 In everyday life, vision, sound, and language unfold together, while cortical regions specialize in distinct streams.
 
-[00:09.49 - 00:16.09] Act 2: Why Static Multimodal Fusion Falls Short
+[00:09.50 - 00:15.94] Act 2: Why Static Multimodal Fusion Falls Short
 Standard encoders fuse them into one static representation, obscuring how each region selects inputs.
 
-[00:16.19 - 00:28.83] Act 3: Attention Routing from First Principles
+[00:16.28 - 00:28.64] Act 3: Attention Routing from First Principles
 MM-BEAR reframes encoding as attention routing. Each parcel learns a query over tokens, so visual parcels route video, auditory parcels route sound, and language parcels route words to a linear readout.
 
-[00:28.95 - 00:38.60] Act 4: Emergent Cortical Organization
+[00:29.29 - 00:38.61] Act 4: Emergent Cortical Organization
 Trained purely on movie fMRI, routing maps video to occipital cortex, audio to superior temporal cortex, and text to language networks.
 
-[00:38.70 - 00:47.17] Act 5: Consistent Routing Across Conditions
+[00:38.99 - 00:47.01] Act 5: Consistent Routing Across Conditions
 Parcel-wise routing maps are reproducible across readout resolutions and subjects, and positively correlated across pretrained backbones.
 
-[00:47.27 - 00:53.90] Act 6: Dynamic Movie Attention Projection
+[00:47.37 - 00:53.52] Act 6: Dynamic Movie Attention Projection
 Projecting attention onto movies tracks focus frame by frame across faces, speakers, and motion.
 
-[00:54.05 - 00:59.16] Act 7: Closing Card
+[00:54.21 - 00:58.79] Act 7: Closing Card
 MM-BEAR: attention-based routing for interpretable multimodal brain encoding.
